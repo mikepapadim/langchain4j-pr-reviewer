@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# The PR reviewer with every agent on this machine's GPU: jitllm + TornadoVM, no API key, no network but GitHub.
+#
+#   JITLLM_MODEL=~/models/Qwen3-4B-Q8_0.gguf JITLLM_PREMIUM_MODEL=~/models/Qwen3.8-27B-Q4_0.gguf \
+#       bin/pr-reviewer-local review owner/repo#123
+#   JITLLM_MODEL=... bin/pr-reviewer-local serve
+#
+# JITLLM_MODEL serves every tier; JITLLM_ECONOMY_MODEL, JITLLM_STANDARD_MODEL and JITLLM_PREMIUM_MODEL give a tier its own.
+#
+# Needs: a TornadoVM SDK of the jdk22plus line in TORNADOVM_HOME (sdk install tornadovm 8.1.0-jdk22plus-metal),
+# a JDK 22+ in JAVA_HOME (25 recommended), `mvn install -DskipTests` done, and for the router the decision server
+# (demo/decision-server.sh) on SYSTEM_ONE_BASE_URL (default http://127.0.0.1:8090).
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+jar="${PR_REVIEWER_JAR:-$here/target/langchain4j-pr-reviewer-1.0.0-SNAPSHOT-runner.jar}"
+java="${JAVA_HOME:+$JAVA_HOME/bin/}java"
+
+: "${TORNADOVM_HOME:?set TORNADOVM_HOME to a TornadoVM SDK (jdk22plus line), e.g. ~/.sdkman/candidates/tornadovm/current}"
+: "${JITLLM_MODEL:?set JITLLM_MODEL to a GGUF model file}"
+[[ -f "$jar" ]] || { echo "no $jar: run mvn install -DskipTests first" >&2; exit 1; }
+[[ -f "$JITLLM_MODEL" ]] || { echo "no model file $JITLLM_MODEL" >&2; exit 1; }
+export JITLLM_MODEL
+
+# Apple MLX prefill needs an M4 or newer GPU. jitllm 3.0.0 still picks it on older ones and fails
+# (beehive-lab/jitllm#277), so keep jitllm's own Metal kernels there.
+native_libraries="${JITLLM_NATIVE_LIBRARIES:-}"
+if [[ -z "$native_libraries" && "$(uname -s)" == Darwin ]]; then
+    chip="$(sysctl -n machdep.cpu.brand_string 2>/dev/null || true)"
+    if [[ "$chip" =~ Apple\ M([0-9]+) ]] && (( BASH_REMATCH[1] < 4 )); then
+        native_libraries=false
+    fi
+fi
+
+profile=local
+[[ "${1:-}" == serve ]] || profile=local,cli
+
+args=(
+    "@$TORNADOVM_HOME/tornado-argfile"
+    --add-modules jdk.incubator.vector
+    --enable-native-access=ALL-UNNAMED
+    "-Xmx${JITLLM_HEAP:-8g}"
+    -Duse.tornadovm=true
+    -Dtornado.tvm.maxbytecodesize=65536
+    "-Dtornado.device.memory=${JITLLM_GPU_MEMORY:-26GB}"
+    -Dtornado.mlx.async=true
+    "-Dquarkus.profile=$profile"
+)
+[[ -n "$native_libraries" ]] && args+=("-Djitllm.nativeLibraries=$native_libraries")
+
+exec "$java" "${args[@]}" ${JAVA_OPTS:-} -jar "$jar" "$@"

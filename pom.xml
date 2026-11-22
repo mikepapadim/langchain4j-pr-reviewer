@@ -21,6 +21,9 @@
         <quarkus-langchain4j.version>1.15.0.CR1</quarkus-langchain4j.version>
         <quarkus-github-api.version>1.330.0</quarkus-github-api.version>
 
+        <!-- local inference on the GPU (Metal, CUDA or OpenCL) through jitllm and TornadoVM: the provider "jitllm" -->
+        <jitllm.version>3.0.0-jdk22plus</jitllm.version>
+        <langchain4j-jitllm.version>1.24.0-beta34</langchain4j-jitllm.version>
         <htmx.version>2.0.11</htmx.version>
         <htmx-ext-sse.version>2.2.4</htmx-ext-sse.version>
         <commonmark.version>0.30.1</commonmark.version>
@@ -66,6 +69,24 @@
         <dependency>
             <groupId>io.quarkiverse.langchain4j</groupId>
             <artifactId>quarkus-langchain4j-typesafe</artifactId>
+        </dependency>
+        <!-- jitllm: the 1.24 adapter is the first one written against jitllm 3.0.0; it compiles and links against the
+             langchain4j-core of the BOM, which stays in charge of that version -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-jitllm</artifactId>
+            <version>${langchain4j-jitllm.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>jitllm</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>io.github.beehive-lab</groupId>
+            <artifactId>jitllm</artifactId>
+            <version>${jitllm.version}</version>
         </dependency>
         <dependency>
             <groupId>io.quarkiverse.githubapi</groupId>
