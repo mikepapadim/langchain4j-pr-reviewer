@@ -62,6 +62,7 @@ Measured end to end on langchain4j/langchain4j#7163 (about 60 changed lines), wi
 
 | Setup | Review time | Result |
 |---|--:|---|
+| Qwen3-4B for all tiers, `JITLLM_THINK=false` | about 2 min (117 s) | DONE; one reviewer fell back on malformed JSON |
 | Qwen3-4B for all tiers, thinking on | about 6 min | APPROVE 9.8/10, every agent succeeded |
 | Qwen3-4B + Qwen3.8-27B premium, `--deep` | about 9 min | APPROVE 9.2/10; the 27B escalation fell back (see Pending) |
 
