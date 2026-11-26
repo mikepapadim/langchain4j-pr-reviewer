@@ -9,8 +9,8 @@
 #
 # Environment: TORNADOVM_HOME (jdk22plus SDK), JAVA_HOME (JDK 25), GRAALVM_HOME (GraalVM for JDK 25, build only),
 # DECISION_MODEL (default ~/models/Qwen3-1.7B-Q8_0.gguf), JITLLM_SRC (default ~/repos/jitllm-demo/jitllm),
-# JITLLM_REF (default jitllm-v3.0.0), JITLLM_PRS (default "277 278": merged on top of the ref until a release has
-# them; empty to build the ref alone), DECISION_PORT (default 8090).
+# JITLLM_REF (default jitllm-v3.1.0), JITLLM_PRS (default none: pull requests to merge on top of the ref),
+# DECISION_PORT (default 8090).
 set -euo pipefail
 
 : "${TORNADOVM_HOME:?set TORNADOVM_HOME to a TornadoVM SDK of the jdk22plus line}"
@@ -22,9 +22,8 @@ if [[ "${1:-}" == build ]]; then
     : "${GRAALVM_HOME:?set GRAALVM_HOME to a GraalVM for JDK 25 with native-image}"
     if [[ ! -d "$src" ]]; then
         git clone https://github.com/beehive-lab/jitllm.git "$src"
-        git -C "$src" checkout -q -b decision-server "${JITLLM_REF:-jitllm-v3.0.0}"
-        # beehive-lab/jitllm#277: no MLX crash on M1-M3; #278: `serve` from the native image
-        for pr in ${JITLLM_PRS-277 278}; do
+        git -C "$src" checkout -q -b decision-server "${JITLLM_REF:-jitllm-v3.1.0}"
+        for pr in ${JITLLM_PRS:-}; do
             git -C "$src" fetch -q origin "pull/$pr/head:pr-$pr"
             git -C "$src" merge -q --no-edit "pr-$pr"
         done
@@ -44,6 +43,5 @@ fi
 
 binary="$src/target/jitllm"
 [[ -x "$binary" ]] || { echo "no native image at $binary: run $0 build" >&2; exit 1; }
-# `serve` in a native image needs beehive-lab/jitllm#278; on an M1-M3 the MLX default needs #277 or the flag below
-exec "$binary" "${common[@]}" -Djava.library.path="$TORNADOVM_HOME/lib" -Djitllm.nativeLibraries=false -Xmx4g \
+exec "$binary" "${common[@]}" -Djava.library.path="$TORNADOVM_HOME/lib" -Xmx4g \
     serve --gpu -m "$model" --ctx 4096 --host 127.0.0.1 --port "$port"

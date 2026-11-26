@@ -206,13 +206,13 @@ GitHub access is read-only by construction: the `GitHubReads` interface has no w
 ## Running locally on the GPU with jitllm
 
 The provider `jitllm` runs every agent in the reviewer's own JVM, on this machine's GPU, through
-[jitllm](https://github.com/beehive-lab/jitllm) 3.0.0 and [TornadoVM](https://github.com/beehive-lab/TornadoVM)
-8.1: Metal on Apple silicon, CUDA or OpenCL elsewhere. It needs no API key and sends nothing anywhere except the
+[jitllm](https://github.com/beehive-lab/jitllm) 3.1.0 and [TornadoVM](https://github.com/beehive-lab/TornadoVM)
+8.2: Metal on Apple silicon, CUDA or OpenCL elsewhere. It needs no API key and sends nothing anywhere except the
 read-only GitHub calls. A review costs $0.00. The reviewer router uses jitllm's System One endpoint as its local
 decision model, served by `jitllm serve`, which can run as a GraalVM native image.
 
 Requirements: JDK 25, a TornadoVM SDK of the jdk22plus line, and GGUF models. With SDKMAN:
-`sdk install java 25.0.2-open`, `sdk install tornadovm 8.1.0-jdk22plus-metal` (or `-cuda` / `-opencl`), and
+`sdk install java 25.0.2-open`, `sdk install tornadovm 8.2.0-jdk22plus-metal` (or `-cuda` / `-opencl`), and
 `sdk install java 25.0.1-graal` for the native image.
 
 ```sh

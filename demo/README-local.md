@@ -2,7 +2,7 @@
 
 Every agent of the reviewer runs **in the reviewer's own JVM, on the GPU**. That includes triage, context gathering
 with tools, the five reviewers, scoring, debates and the report writer. The engine is
-[jitllm](https://github.com/beehive-lab/jitllm) 3.0.0, whose transformer kernels are written in Java and
+[jitllm](https://github.com/beehive-lab/jitllm) 3.1.0, whose transformer kernels are written in Java and
 JIT-compiled to Metal by [TornadoVM](https://github.com/beehive-lab/TornadoVM). The reviewer router's decision
 model runs beside it as a **GraalVM native image** of `jitllm serve`.
 
@@ -17,13 +17,13 @@ GitHub calls. Every review costs $0.00.
  │   triage, reviewers, scorer, writer ...      │       │ nothing generated                    │
  │        │ ChatModel (jitllm-economy/-standard/-premium)└──────────────────────────────────────┘
  │        ▼                                     │
- │ LocalChatModel ─▶ JitLLMChatModel ─▶ jitllm 3.0.0 ─▶ TornadoVM 8.1 ─▶ Metal (Apple GPU)
+ │ LocalChatModel ─▶ JitLLMChatModel ─▶ jitllm 3.1.0 ─▶ TornadoVM 8.2 ─▶ Metal (Apple GPU)
  └──────────────────────────────────────────────┘
 ```
 
 ## Run it
 
-Prerequisites (SDKMAN): `sdk install java 25.0.2-open`, `sdk install tornadovm 8.1.0-jdk22plus-metal`, and
+Prerequisites (SDKMAN): `sdk install java 25.0.2-open`, `sdk install tornadovm 8.2.0-jdk22plus-metal`, and
 for the native image `sdk install java 25.0.1-graal`. Then:
 
 ```sh
@@ -90,9 +90,8 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
 - **Decode is bound by memory bandwidth.** On this Mac, tokens per second come out to about 135 GB/s divided by
   the bytes of weights read per token. A 27B model at 4 bits decodes about as fast as an 8B model at 16 bits.
 - **No MLX on an M3.** jitllm's MLX prefill needs an M4-class GPU. On M1–M3 jitllm uses its own Metal
-  SIMD-group kernels. jitllm 3.0.0 still chose MLX there and failed at the first prefill;
-  [beehive-lab/jitllm#277](https://github.com/beehive-lab/jitllm/pull/277) makes it fall back, and until a release
-  has it, the launcher passes `-Djitllm.nativeLibraries=false` on an M1–M3.
+  SIMD-group kernels. jitllm 3.0.0 still chose MLX there and failed at the first prefill; since 3.1.0
+  ([beehive-lab/jitllm#277](https://github.com/beehive-lab/jitllm/pull/277)) it falls back on its own.
 - **Qwen3.6-35B-A3B (MoE) does not run on Metal in jitllm 3.0.0.** Its expert feed-forward is implemented with
   packed integer dot products (`dp4a`), which only CUDA devices have:
   `this feed-forward reads a quantized activation, which needs a device with packed integer dot products`.
@@ -100,8 +99,8 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
 - **The native image pays off in memory, not speed, on Metal.** The decision server's RSS drops from 3.4 GB to
   1.8 GB. Startup is the same with a warm kernel cache, and each decision is slightly slower than on the JVM, as
   jitllm's own measurements report for Metal. That's why only the decider is native. A native image of jitllm
-  could only generate until [beehive-lab/jitllm#278](https://github.com/beehive-lab/jitllm/pull/278), which
-  dispatches `serve` and `bench` from its single entry point.
+  could only generate until 3.1.0 ([beehive-lab/jitllm#278](https://github.com/beehive-lab/jitllm/pull/278)),
+  which dispatches `serve` and `bench` from its single entry point.
 - **Structured output relies on the prompt.** jitllm rejects JSON response formats, so the jitllm models do not
   declare JSON-schema support, and LangChain4j writes the format into the prompt. It does so for record answers,
   but not for lists of records. `LocalOutputRepair` undoes the three slips local models make: a Markdown fence, a
@@ -121,16 +120,6 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
 
 ## Pending before merge
 
-jitllm (both green on all CI jobs, mergeable):
-
-- [beehive-lab/jitllm#277](https://github.com/beehive-lab/jitllm/pull/277): fall back to the JIT kernels on GPUs
-  older than M4 instead of failing in MLX. Until a release has it, `bin/pr-reviewer-local` passes
-  `-Djitllm.nativeLibraries=false` on an M1–M3.
-- [beehive-lab/jitllm#278](https://github.com/beehive-lab/jitllm/pull/278): dispatch `serve` and `bench` from the
-  native image's single entry point. Until a release has it, `demo/decision-server.sh build` merges both PRs on top of
-  `jitllm-v3.0.0`. Once released: bump `jitllm.version`, set `JITLLM_PRS=` and drop the launcher flag.
-
-This branch:
 
 - **The 27B escalation without thinking.** Qwen3.8-27B with thinking off answers in prose, not JSON, so the
   escalated correctness reviewer falls back. With thinking it answers correctly but takes about 20 min at 7.7 tok/s.
@@ -139,8 +128,10 @@ This branch:
 - **Adapter gaps worth fixing upstream in `langchain4j-jitllm`:**
   - It leaves the model name out of responses; `LocalChatModel` stamps it.
   - It does not expose jitllm's `ExecutionInfo`; `LocalChatModel` reads it once by reflection for the panel.
-  - It is pinned at 1.24.0-beta34 over the BOM's 1.21. The Quarkus `jitllm` extension that ships jitllm 3.0.0
-    (quarkus-langchain4j 2.0.0.CR1) needs Quarkus 4.
+  - It still declares jitllm 1.0.2, so the pom pins jitllm 3.1.0 over it. The Quarkus `jitllm` extension is no
+    substitute: 2.0.0.CR1 ships jitllm 3.0.0 (3.1.0 is merged, quarkiverse/quarkus-langchain4j#3296, for the next
+    release), and it fixes the model name, quantization and path at build time, where the reviewer picks a GGUF file
+    per tier at run time.
 - **Qwen3.6-35B-A3B on Metal** needs Metal kernels for jitllm's `qwen35moe` expert feed-forward, which is
   `dp4a`-only today.
 
