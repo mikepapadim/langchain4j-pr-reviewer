@@ -38,6 +38,18 @@ class LocalOutputRepairTest {
     }
 
     @Test
+    void aSingleItemForAListBecomesAListOfOne() {
+        assertThat(LocalOutputRepair.repair("{\"file\": \"A.java\", \"line\": 3, \"confidence\": null}", true))
+                .isEqualTo("[{\"file\":\"A.java\",\"line\":3,\"confidence\":null}]");
+        assertThat(LocalOutputRepair.repair("```json\n{\"file\": \"A.java\"}\n```", true)).isEqualTo("[{\"file\":\"A.java\"}]");
+        // a record answer stays a record
+        assertThat(LocalOutputRepair.repair("{\"file\": \"A.java\"}", false)).isEqualTo("{\"file\": \"A.java\"}");
+        // an object holding an object is a wrong shape, not an item
+        assertThat(LocalOutputRepair.repair("{\"finding\": {\"file\": \"A.java\"}}", true))
+                .isEqualTo("{\"finding\": {\"file\": \"A.java\"}}");
+    }
+
+    @Test
     void whatIsAlreadyRightOrNotRepairableIsLeftAlone() {
         assertThat(LocalOutputRepair.repair("{\"values\": []}", true)).isEqualTo("{\"values\": []}");
         assertThat(LocalOutputRepair.repair("[{\"file\": \"A.java\"}]", true)).isEqualTo("[{\"file\": \"A.java\"}]");
