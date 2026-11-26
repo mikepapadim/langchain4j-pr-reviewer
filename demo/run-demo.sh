@@ -24,5 +24,11 @@ else
     echo " up"
 fi
 
-( until curl -sf "http://127.0.0.1:$port/" >/dev/null; do sleep 0.5; done; open "http://127.0.0.1:$port/" ) &
+# open on macOS, xdg-open on Linux (where `open` may be openvt); without either, print the address
+browse() {
+    if [[ "$(uname)" == Darwin ]]; then open "$1"
+    elif command -v xdg-open >/dev/null; then xdg-open "$1" >/dev/null 2>&1
+    else echo "open $1"; fi
+}
+( until curl -sf "http://127.0.0.1:$port/" >/dev/null; do sleep 0.5; done; browse "http://127.0.0.1:$port/" ) &
 "$here/bin/pr-reviewer-local" serve --port "$port"

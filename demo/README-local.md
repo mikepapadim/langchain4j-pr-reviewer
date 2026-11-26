@@ -56,7 +56,7 @@ security-sensitive code, `--deep`, or a critical contested finding. So with Qwen
 Qwen3.8-27B as premium, the routine calls run at about 20 tok/s and the hard ones get the 27B. Each file loads
 once, on its first call. Both models and the decider fit in the 28 GB Metal working set of a 36 GB Mac. Other
 knobs: `JITLLM_THINK` (true), `JITLLM_PREMIUM_THINK` (false), `JITLLM_CONTEXT` (32768), `JITLLM_GPU_MEMORY` (26GB),
-`JITLLM_HEAP` (8g).
+`JITLLM_HEAP` (8g), `JITLLM_DIRECT_MEMORY` (32g).
 
 Measured end to end on langchain4j/langchain4j#7163 (about 60 changed lines), with the decider native:
 
@@ -107,6 +107,36 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
   list wrapped as `{"findings": [...]}` where a bare array was expected, and `{}` for an empty list. The reviewer's fallbacks cover whatever
   remains.
 
+## On NVIDIA (CUDA)
+
+The same launcher runs on Linux with an NVIDIA GPU: `sdk install tornadovm 8.2.0-jdk22plus-cuda` instead of the
+`-metal` SDK, and `$TORNADOVM_HOME/bin/tornado --devices` must list the CUDA device. On CUDA jitllm runs prefill
+projections through cuBLAS (`cublasGemmExFP16FP32`) and decodes with its own kernels.
+
+Measured on an RTX 4090 (24 GB), Ubuntu 22.04, driver 610.57 (CUDA 13.3), i9-13900K, JDK 25.0.2, TornadoVM 8.2.0,
+jitllm 3.1.0:
+
+| Model (GGUF) | Prompt tok/s (pp4096) | Generation tok/s (tg128) | M3 Pro, for comparison |
+|---|--:|--:|---|
+| Qwen3-4B Q8_0 | 9139 (7708 without cuBLAS) | 172 | 463 / 29.1 |
+| Qwen3.8-27B Q4_0 | 2147 | 50.7 | 56 / 7.7 |
+
+| Review of langchain4j/langchain4j#7163, JVM decider | Time | Result |
+|---|--:|---|
+| Qwen3-4B for all tiers, `JITLLM_THINK=false` | 28–32 s | COMMENT 9.1/10, no fallback |
+| Qwen3-4B for all tiers, thinking on | 53 s | APPROVE 10.0/10, no fallback |
+| Qwen3.8-27B for all tiers (`--model-tier=PREMIUM`) | 110 s | APPROVE 9.5/10, no fallback; 19.9 GB of VRAM |
+
+`JITLLM_NATIVE_LIBRARIES=false` changes a review's time by less than a second: a review is mostly decode.
+
+- **24 GB is not enough for Qwen3-4B and Qwen3.8-27B together.** The 4B takes 9.8 GB of VRAM at the default 32k
+  context (7.4 GB at 16k), the 27B 15 GiB of weights alone, and the decider 3.1 GB. With both models set, the first
+  escalation to the 27B fails with `TornadoOutOfMemoryException: Unable to allocate ... on the CUDA device` and the
+  reviewer falls back to the 4B. On a 24 GB card pick one: the 4B for every tier, or the 27B for every tier.
+- **Direct memory.** jitllm stages a model's tensors in direct buffers, which the JVM caps at the heap size. The
+  launcher sets `-XX:MaxDirectMemorySize` to 32g (`JITLLM_DIRECT_MEMORY`); under the plain 8g cap the 27B failed to
+  load with `Cannot reserve ... bytes of direct buffer memory`.
+
 ## How it is wired
 
 | Piece | Where |
@@ -125,6 +155,10 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
   escalated correctness reviewer falls back. With thinking it answers correctly but takes about 20 min at 7.7 tok/s.
   Options: thinking on with a capped output budget, the 27B as the standard tier for unattended runs, or the 27B
   only for the prose agents (writer, critic).
+- **One file, two copies.** `JitllmModels` keys a loaded model by file and thinking mode, because the adapter fixes
+  thinking when the model is built. A tier that shares a file with another but not its thinking mode (the premium
+  tier, `JITLLM_PREMIUM_THINK=false`, without a file of its own) loads the weights onto the GPU a second time.
+  It needs a per-request thinking switch in the adapter.
 - **Adapter gaps worth fixing upstream in `langchain4j-jitllm`:**
   - It leaves the model name out of responses; `LocalChatModel` stamps it.
   - It does not expose jitllm's `ExecutionInfo`; `LocalChatModel` reads it once by reflection for the panel.

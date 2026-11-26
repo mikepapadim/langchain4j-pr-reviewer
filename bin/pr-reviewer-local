@@ -7,7 +7,8 @@
 #
 # JITLLM_MODEL serves every tier; JITLLM_ECONOMY_MODEL, JITLLM_STANDARD_MODEL and JITLLM_PREMIUM_MODEL give a tier its own.
 #
-# Needs: a TornadoVM SDK of the jdk22plus line in TORNADOVM_HOME (sdk install tornadovm 8.2.0-jdk22plus-metal),
+# Needs: a TornadoVM SDK of the jdk22plus line in TORNADOVM_HOME (sdk install tornadovm 8.2.0-jdk22plus-metal on
+# Apple silicon, 8.2.0-jdk22plus-cuda on NVIDIA),
 # a JDK 22+ in JAVA_HOME (25 recommended), `mvn install -DskipTests` done, and for the router the decision server
 # (demo/decision-server.sh) on SYSTEM_ONE_BASE_URL (default http://127.0.0.1:8090).
 set -euo pipefail
@@ -40,6 +41,9 @@ args=(
     --add-modules jdk.incubator.vector
     --enable-native-access=ALL-UNNAMED
     "-Xmx${JITLLM_HEAP:-8g}"
+    # on CUDA jitllm stages a model's tensors in direct buffers, which the JVM caps at -Xmx by default: a 15 GiB
+    # model (Qwen3.8-27B Q4_0) failed to load under the 8g heap with "Cannot reserve ... bytes of direct buffer memory"
+    "-XX:MaxDirectMemorySize=${JITLLM_DIRECT_MEMORY:-32g}"
     -Duse.tornadovm=true
     -Dtornado.tvm.maxbytecodesize=65536
     "-Dtornado.device.memory=${JITLLM_GPU_MEMORY:-26GB}"
