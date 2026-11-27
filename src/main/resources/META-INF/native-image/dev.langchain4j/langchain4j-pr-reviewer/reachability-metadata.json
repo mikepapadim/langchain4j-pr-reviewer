@@ -1,0 +1,1169 @@
+{
+  "comment": "Native image only: langchain4j-agentic and LangChain4j find the reviewer's agents, conditions, tools and structured outputs by reflection.",
+  "reflection": [
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ChunkReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ContextGatherer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.CorrectnessReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.CorrectnessReviewerFallback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.DebateJudge",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.DesignReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.DocsApiReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.DocsApiReviewerFallback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.Escalation",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.FindingDefender",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.FindingProsecutor",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.LenientScorer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.NeutralScorer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.PrTriage",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.QuestionGenerator",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ReportCritic",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ReportFinalizer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ReportWriter",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.Scorer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.SecurityReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.SecurityReviewerFallback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.SkepticalScorer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.TestReviewer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.ToolBudget",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.agents.UsefulnessAssessor",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ActiveReview",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ProgressListener",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ReviewOutcome",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ReviewRequest",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ReviewRun",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.ReviewService",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.app.RunEvent",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.Completion",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.ConfigDefaultProvider",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.EvalCommand",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.ProgressPrinter",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.PrReviewerApp",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.PrReviewerCommand",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.PrReviewerMain",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.ReviewCommand",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.ServeCommand",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.cli.VersionProvider",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.config.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.config.ReviewDefaults",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.config.ReviewerConfig",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.config.ReviewerConfigSource",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.eval.EvalCase",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.eval.EvalMetrics",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.eval.EvalRunner",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.eval.EvalSetBuilder",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.eval.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.DiffParser",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.DiffPreprocessing",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.DiffPreprocessor",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.GitHubAccessException",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.GitHubReads",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.GitHubTools",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.HubGitHubReads",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.PrFetcher",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.PrUrl",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.PullRequestReader",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.github.RoutingInputs",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.ApplyFinalFeedback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.ApplyHumanFeedback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.ApprovalCommandParser",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.ApprovalRules",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.AutoApproval",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.HumanApproval",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.HumanClarification",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.HumanFeedback",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.ReviewerConsole",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.hitl.StdinReviewerConsole",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.keys.Keys",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.keys.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.keys.ScopeState",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ApprovalDecision",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Category",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ChangeKind",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.CiStatus",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Commit",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Critique",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.DebateOutcome",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.DebateVerdict",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.DecisionProvider",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.DiffStats",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.FileChange",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Finding",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.FindingCategory",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Hunk",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Metric",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.MetricScore",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ModelProvider",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ModelTier",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.PrRef",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.PrSummary",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.PullRequest",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.RawFinding",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ReportDraft",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ReviewMode",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ReviewOptions",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ReviewReport",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Risk",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.RunInfo",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.ScoreCard",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Scores",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.DecisionModels",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Severity",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Size",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.JitllmModels",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.LocalChatModel",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.LocalOutputRepair",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.ModelCatalog",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.ModelSelection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.StatelessAgents",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.models.StructuredOutput",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.UsefulnessAssessment",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Verdict",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.model.Verification",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.AgentAttribution",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.CostLedger",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.CostTrackingListener",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.DecisionCostListener",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.LocalInference",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.observability.PriceTable",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.PrReviewSystem",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.RootErrorHandler",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.Caps",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.Findings",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.ScoreCalibrator",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.ScoreCardVotingStrategy",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.VerdictRules",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.scoring.VotingTrigger",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.Fragments",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.Interaction",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.LocalRequestFilter",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.MarkdownRenderer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.Pages",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.ReportHistory",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.ReportResource",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.ReviewQueue",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.ReviewResource",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.Views",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.WebReviewerConsole",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.web.WebRun",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ActiveFindingsSelector",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ApplyDebateVerdict",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ApprovalGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ChunkedReview",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.Clarification",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ClarificationGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.Consolidation",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ContestedDebates",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ContestedDiffProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ContextGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.CoverageFloor",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DebateBudgetGuard",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DebateContextProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DebateGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DiffChunkDeclaration",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DiffChunksProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.DiffTextProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.Finalization",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.FinalizerGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.FindingDebate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.FindingsConsolidator",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.LargeDiffGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.LimitationsProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.NextContested",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.package-info",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.PrOverviewProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.QuestionsGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReportAssembler",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReportExporter",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReportQualityLoop",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReportRenderer",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReviewBundleBuilder",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReviewerCoverage",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReviewPanel",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ReviewRevisionLoop",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.ScoreVoting",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.VerdictProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.VerdictReasoningProjection",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "dev.langchain4j.prreviewer.workflow.VotingGate",
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    }
+  ]
+}

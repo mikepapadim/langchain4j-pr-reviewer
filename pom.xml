@@ -23,6 +23,8 @@
 
         <!-- local inference on the GPU (Metal, CUDA or OpenCL) through jitllm and TornadoVM: the provider "jitllm" -->
         <jitllm.version>3.1.0-jdk22plus</jitllm.version>
+        <!-- TornadoVM for the native image (profile native): on the JVM it comes from the SDK instead -->
+        <tornadovm.version>8.2.0-jdk22plus</tornadovm.version>
         <langchain4j-jitllm.version>1.24.1-beta34</langchain4j-jitllm.version>
         <htmx.version>2.0.11</htmx.version>
         <htmx-ext-sse.version>2.2.4</htmx-ext-sse.version>
@@ -207,6 +209,99 @@
     </build>
 
     <profiles>
+        <!-- A native image of the reviewer with the jitllm provider on CUDA: mvn package -Pnative, with GRAALVM_HOME
+             set to a GraalVM for JDK 25. jitllm declares TornadoVM as provided, and on the JVM the launcher adds it
+             from the SDK; an image has no SDK to add it from, so this profile puts TornadoVM's jars from Maven Central
+             on the build's class path. jitllm's jar brings its own native-image configuration (its Feature, FFM
+             shared arenas, TornadoVM's reachability metadata). -->
+        <profile>
+            <id>native</id>
+            <properties>
+                <quarkus.native.enabled>true</quarkus.native.enabled>
+                <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-api</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-runtime</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-drivers-common</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-drivers-cuda</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <!-- cuBLAS for the prefill; jitllm probes cuDNN too and keeps its own kernels without it -->
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-cublas</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-cudnn</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <!-- jitllm's native-image feature initializes its MLX probe at build time, on every platform -->
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tornado-mlx</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <!-- TornadoVM's compiler -->
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-runtime</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-tornado</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-frontend</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-ir</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-opt</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-lower</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-codegen</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+                <!-- referenced by the compiler's hooks; Quarkus links every type at build time -->
+                <dependency>
+                    <groupId>io.github.beehive-lab</groupId>
+                    <artifactId>tc-debug</artifactId>
+                    <version>${tornadovm.version}</version>
+                </dependency>
+            </dependencies>
+        </profile>
         <!-- integration tests (*IT) against Ollama and the model providers run only on demand: mvn verify -Pit -->
         <profile>
             <id>it</id>
