@@ -98,7 +98,8 @@ Measured on an Apple M3 Pro (18-core GPU, 36 GB), macOS 26.6, JDK 25.0.2, Tornad
   It also needs `--fp32-kv-cache`.
 - **The native image pays off in memory, not speed, on Metal.** The decision server's RSS drops from 3.4 GB to
   1.8 GB. Startup is the same with a warm kernel cache, and each decision is slightly slower than on the JVM, as
-  jitllm's own measurements report for Metal. That's why only the decider is native. A native image of jitllm
+  jitllm's own measurements report for Metal. That's why only the decider is native on the Mac (on CUDA the whole
+  reviewer can be, see [below](#native-image-of-the-reviewer-cuda)). A native image of jitllm
   could only generate until 3.1.0 ([beehive-lab/jitllm#278](https://github.com/beehive-lab/jitllm/pull/278)),
   which dispatches `serve` and `bench` from its single entry point.
 - **Structured output relies on the prompt.** jitllm rejects JSON response formats, so the jitllm models do not
@@ -136,6 +137,62 @@ jitllm 3.1.0:
 - **Direct memory.** jitllm stages a model's tensors in direct buffers, which the JVM caps at the heap size. The
   launcher sets `-XX:MaxDirectMemorySize` to 32g (`JITLLM_DIRECT_MEMORY`); under the plain 8g cap the 27B failed to
   load with `Cannot reserve ... bytes of direct buffer memory`.
+
+## Native image of the reviewer (CUDA)
+
+The whole reviewer, jitllm provider included, also builds as a GraalVM native image: one binary, no JVM and no
+TornadoVM SDK at run time. Only on CUDA so far; the image carries TornadoVM's CUDA backend.
+
+```sh
+# 1. a native-image builder for JDK 25: Mandrel or GraalVM 25.0.4 or later (Quarkus 4.0.1 refuses older ones)
+sdk install java 25.0.4.1-mandrel
+export GRAALVM_HOME=~/.sdkman/candidates/java/25.0.4.1-mandrel JAVA_HOME=~/.sdkman/candidates/java/25.0.4.1-mandrel
+
+# 2. build: about a minute, and up to 15 GB of memory
+mvn package -Pnative -DskipTests
+
+# 3. the decision server on 127.0.0.1:8090, as for the JVM (demo/decision-server.sh, or the java command in step 4
+#    of the pull request's "Try it")
+
+# 4. a review from the binary
+JITLLM_MODEL=~/models/Qwen3-4B-Q8_0.gguf JITLLM_THINK=false \
+  target/langchain4j-pr-reviewer-1.0.0-SNAPSHOT-runner -Xmx8g -XX:MaxDirectMemorySize=32g \
+  -Dquarkus.profile=local,cli -Duse.tornadovm=true -Dtornado.device.memory=13GB \
+  review langchain4j/langchain4j#7163
+# the web interface: the same flags with -Dquarkus.profile=local and `serve` instead of `review ...`
+```
+
+The native profile builds only the binary, not the jar: run `mvn install -DskipTests` again before using
+`bin/pr-reviewer-local`. The binary needs the NVIDIA driver, and for the fastest prefill cuBLAS 12 and cuDNN 9, from
+the system, like the JVM. TornadoVM keeps its CUDA code cache in `~/.tornadovm/var`.
+
+Measured on the RTX 4090, Mandrel 25.0.4.1, Qwen3-4B Q8_0 for all tiers, thinking off:
+
+| | Native image | JVM |
+|---|--:|--:|
+| Start (`--help`) | 0.04 s | 0.60 s |
+| Review of langchain4j/langchain4j#7163 | 28–31 s, no fallback | 28–32 s |
+| Peak RSS during the review | 15.1 GB | 16.1 GB |
+| Generation, per call | 90–103 tok/s | 103–123 tok/s |
+
+The image starts at once but decodes about 15% slower, and the model's host copies dominate the memory of both.
+
+What the build needs, all in `pom.xml` (profile `native`) and `application.properties`:
+
+- **TornadoVM on the build's class path.** jitllm declares TornadoVM as provided, and on the JVM the launcher adds it
+  from the SDK. The profile adds TornadoVM 8.2.0 from Maven Central instead: the runtime, the CUDA driver, the cuBLAS
+  and cuDNN bindings, the compiler (`tc-*`, including `tc-debug`) and `tornado-mlx`, whose classes jitllm's
+  native-image feature initializes at build time on every platform.
+- **TornadoVM and jitllm initialized at run time.** Quarkus initializes classes at build time by default. That turns
+  TornadoVM's FFM downcall handles into constants the image builder cannot link (`linkToNative`), and would probe
+  the GPU of the build machine. jitllm's own build-time rule for `FloatTensor` still applies.
+- **Two static initializers that read the CDI container**, in quarkus-langchain4j's Anthropic client and in
+  langchain4j-agentic-patterns, also at run time.
+- **ServiceLoader registration** (`quarkus.native.auto-service-loader-registration`): jitllm finds its model
+  families through it.
+- **The reviewer's classes registered for reflection**
+  (`META-INF/native-image/dev.langchain4j/langchain4j-pr-reviewer/reachability-metadata.json`): langchain4j-agentic
+  finds the agents, activation conditions and tools by reflection.
 
 ## How it is wired
 
